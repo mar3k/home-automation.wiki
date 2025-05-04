@@ -55,6 +55,7 @@ EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/e
 Where:
 - ebus-adapter-ip: is the IP of ebus adapter on the network (could also work with mDNS like esp-ebus.local but I wasn't successful)
 - mqtt-broker-ip: is the IP of your MQTT server/broker - in my case TapHome Core IP (again should work with mDNS but I wasn't successful)
+- --configpath: is the path to ebusd configuration directory on my Raspberry PI. More on this below.
 
 1. Set it to start it automatically on startup:
 `sudo systemctl enable ebusd`
@@ -67,7 +68,31 @@ tail -f /var/log/ebusd.log
 ## MQTT Broker/Server
 The whole integration relies on MQTT protocol which exchanges data between MQTT-supported devices. You will need an MQTT broker/server. In my case TapHome provides it out of the box (HA does it too afaik). But to see what's going on inside MQTT, I need MQTT Explorer program installed. 
 
-1. Download and install MQTT Explorer
-`dpkg -i Downloads/MQTT-Explorer_0.4.0-beta.6_armv7l.deb`
+1. Download and install MQTT Explorer. On Raspberry OS it can be done like this:
+```
+dpkg -i Downloads/MQTT-Explorer_0.4.0-beta.6_armv7l.deb
+```
 1. Open it up and connect to your MQTT broker/server:
 
+## Solution summary
+So now we have an ebus adapter connected to Vaillant device, transmitting ebus signals over WIFI to TCP port on the network. We have ebusd daemon running on the network computer observing TCP port and sending ebus data to MQTT broker/server. MQTT Explorer software should give us a good overview of what kind of information we can retrieve and use in our home automation system.
+
+## Practical tips
+### EBUSD configuration files
+Using cloud-based configuration files didn't work for me as these configuration are not always accurate for latest Vaillant devices. In my case, SensoCOMFORT 720/3 wasn't fully supported and was reading template for 720/2 or older resulting in many missing signals or no signals at all.
+
+By spending tons of time on ebusd/vaillant forums, trying out a lot of stuff (thanks to https://github.com/jonesPD/ebusd-configuration, https://github.com/burmistrzak/ebusd-configuration) I settled on the below configuration for my setup: 1 zone only:
+
+https://github.com/mar3k/ebusd-configuration/tree/master/ebusd-2.1.x/en
+
+### EBUSD data
+Relying on EBUS exchange of data between devices won't work in your home automation. You will have to regularly query ebus for latest data. Only signals which are required to be exchanged between Vaillant devices are sent over ebus. Signals which are only needed for a single device (like SensoCOMFORT regulator) are not sent to ebus out-of-the-box. You have to query them either using ebusd CLI or using MQTT /get or /set topic structure.
+
+Example of querying current room temperature via ebusd:
+```
+ebusctl r -f -c ctlv3 z1RoomTem
+```
+Same but done via MQTT on TapHome:
+```
+MQTTPUBLISH("/ebusd/ctlv3/z1RoomTemp/get");
+```
