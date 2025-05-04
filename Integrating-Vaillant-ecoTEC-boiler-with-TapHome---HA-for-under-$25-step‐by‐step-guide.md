@@ -48,7 +48,9 @@ Although you can run it as a Docker and this was my choice from the beginning (q
 1. Install this ARM64 package https://github.com/john30/ebusd/releases/download/25.1/ebusd-25.1_arm64-bookworm_mqtt1.deb with MQTT support.
 1. Edit /etc/default/ebusd to add your configuration. Mine was tweaked many times and settled on the following:
 
-```EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/ebusd-2.1.x/en/ --enablehex --accesslevel=* -d ens:<ebus-adapter-ip>:3335 --mqtthost=<mqtt-broker-ip> --mqttport=1883 --mqttuser=<mqttusername> --mqttpass=<mqttpassword> --mqttinsecure --mqttjson --latency=200000"```
+```
+EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/ebusd-2.1.x/en/ --enablehex --accesslevel=* -d ens:<ebus-adapter-ip>:3335 --mqtthost=<mqtt-broker-ip> --mqttport=1883 --mqttuser=<mqttusername> --mqttpass=<mqttpassword> --mqttinsecure --mqttjson --latency=200000"
+```
 
 Where:
 - ebus-adapter-ip: is the IP of ebus adapter on the network (could also work with mDNS like esp-ebus.local but I wasn't successful)
