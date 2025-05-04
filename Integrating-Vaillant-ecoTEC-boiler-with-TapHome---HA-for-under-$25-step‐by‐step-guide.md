@@ -51,12 +51,13 @@ Although you can run it as a Docker and this was my choice from the beginning (q
 `sudo chkconfig ebusd on`
 3. Edit /etc/default/ebusd to add your configuration. Mine was tweaked many times and settled on the following:
 
-`EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/ebusd-2.1.x/en/ --enablehex --accesslevel=* -d ens:<ebus-adapter-ip>:3335 --mqtthost=<mqtt-broker-ip> --mqttport=1883 --mqttuser=<mqttusername> --mqttpass=<mqttpassword> --mqttinsecure --mqttjson --latency=200000"`
+```EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/ebusd-2.1.x/en/ --enablehex --accesslevel=* -d ens:<ebus-adapter-ip>:3335 --mqtthost=<mqtt-broker-ip> --mqttport=1883 --mqttuser=<mqttusername> --mqttpass=<mqttpassword> --mqttinsecure --mqttjson --latency=200000"```
 
 Where:
 - <ebus-adapter-ip>: is the IP of ebus adapter on the network (could also work with mDNS like esp-ebus.local but I wasn't successful)
 - <mqtt-broker-ip>: is the IP of your MQTT server/broker - in my case TapHome Core IP (again should work with mDNS but I wasn't successful)
 
-4. 
+1. fasdf
+1. fasdfdsa
 
 sudo dpkg -i Downloads/MQTT-Explorer_0.4.0-beta.6_armv7l.deb
