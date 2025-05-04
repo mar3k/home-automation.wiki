@@ -90,7 +90,7 @@ Relying on EBUS exchange of data between devices won't work in your home automat
 
 Example of querying current room temperature via ebusd:
 ```
-ebusctl r -f -c ctlv3 z1RoomTem
+ebusctl r -f -c ctlv3 z1RoomTemp
 ```
 Same but done via MQTT on TapHome:
 ```
