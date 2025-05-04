@@ -46,18 +46,15 @@ Where to run it is up to you. Ideally on a machine running 24/7 which doesn't co
 Although you can run it as a Docker and this was my choice from the beginning (quick and seamless), eventually I had to install and run it normally. Why? Because this software needs to work with ebusd configuration utility (https://github.com/john30/ebusd-configuration) and I stumble across numerous problems using it out of the box. To spare you hassle and time, here's what I did:
 
 1. Install this ARM64 package https://github.com/john30/ebusd/releases/download/25.1/ebusd-25.1_arm64-bookworm_mqtt1.deb with MQTT support.
-2. Set it to start it automatically on startup:
+1. Set it to start it automatically on startup:
 `sudo systemctl enable ebusd`
 `sudo chkconfig ebusd on`
-3. Edit /etc/default/ebusd to add your configuration. Mine was tweaked many times and settled on the following:
+1. Edit /etc/default/ebusd to add your configuration. Mine was tweaked many times and settled on the following:
 
 ```EBUSD_OPTS="--scanconfig --configpath=/home/mar3k/projects/ebusd-configuration/ebusd-2.1.x/en/ --enablehex --accesslevel=* -d ens:<ebus-adapter-ip>:3335 --mqtthost=<mqtt-broker-ip> --mqttport=1883 --mqttuser=<mqttusername> --mqttpass=<mqttpassword> --mqttinsecure --mqttjson --latency=200000"```
 
 Where:
 - <ebus-adapter-ip>: is the IP of ebus adapter on the network (could also work with mDNS like esp-ebus.local but I wasn't successful)
 - <mqtt-broker-ip>: is the IP of your MQTT server/broker - in my case TapHome Core IP (again should work with mDNS but I wasn't successful)
-
-1. fasdf
-1. fasdfdsa
 
 sudo dpkg -i Downloads/MQTT-Explorer_0.4.0-beta.6_armv7l.deb
