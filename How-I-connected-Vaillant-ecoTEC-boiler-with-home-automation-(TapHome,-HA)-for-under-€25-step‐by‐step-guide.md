@@ -1,30 +1,32 @@
 # Problem statement
-You own a Vaillant gas boiler (or a heat pump) and are a fan of smarthome solutions like TapHome (or Home Assistant or similar). You would like to have your home automation system talking to Vaillant to read and control it. Vaillant offers you to buy myConnect internet gateway for $150 and use a free Vaillant mobile app to control your system. You hate to spend this money on something which won't solve your problem anyway. 
+I own a modern Vaillant gas heater (can also be a heat pump) as well as have my home equipped with smart home system - in my case [TapHome](https://taphome.com/) (or can be any other like [Home Assistant](https://www.home-assistant.io/)). I configured many useful automations (lightning, power management, blinds, ...) but realized that such an important component like heating and hot water management was left out of integration. 
+
+So my quest began. Vaillant offers you to buy [myVaillant Connect](https://www.vaillant.co.uk/product-systems/smart-controls/myvaillant-connect-internet-gateway/) internet gateway for ~ €150 and use a free Vaillant mobile app to control your system. But this wouldn't solve my problem as there's no way to connect it with home automation anyway. I thought to myself there has to be a way!
 
 # Introduction
-I am going to explain in a step-by-step guide how to read and write Vaillant data through TapHome (similar applies to Home Assistant or any other home automation system). Some IT/technical knowledge or a friend is necessary to avoid frustration. In my case I recently renovated my home, installed TapHome and Vaillant but didn't have time to think how to get both of them to talk together. Upon moving in and switching on all the devices, I began wondering how to solve it. Vaillant unfortunately doesn't use industry standard Modbus protocol but EBUS which makes it less friendly for integrations. 
+After some research I found something I opted to try out. Part of me being an IT geek I guess. Mind you, some computer knowledge or a friend is necessary to avoid frustration.  
 
 ## My setup
-- Vaillant ecoTEC gas heater with domestic hot water tank + equithermic regulation (external temperature sensor installed)
-- Vaillant sensoComfort 720 thermostat 
-- TapHome home automation system
+- Vaillant ecoTEC gas heater with domestic hot water tank with equithermic regulation (external temperature sensor installed)
+- Vaillant sensoComfort 720 heating control 
+- TapHome
 
 # Solution overview
-The following is needed to solve the problem:
+There's two parts to the solution:
 
 **HARDWARE**
-* EBUS adapter (small hardware for $20)
+* EBUS adapter (small device for $20)
 
 **SOFTWARE**
-* ebusd daemon 
+* ebusd 
 * MQTT broker/server
 
 ## EBUS Adapter
-! This should be performed by a qualified person to avoid health or financial damage if not careful !
+! This should be performed by a qualified person to avoid health or financial damage if not careful. If you are not sure what you're doing, stay away !
 
-The only hardware you need is an ebus adapter. It's a tiny PCB which costs around $20 and must be connected to Vaillant boiler's EBUS connector inside the boiler. I purchased this one https://www.elecrow.com/ebus-to-wifi-adapter-module-v5-2.html
+The only hardware you need is an EBUS adapter. It's a tiny PCB which costs around €20 and must be wired to Vaillant's EBUS bus (in my case it was connector on the heater's circuit board). I purchased this one https://www.elecrow.com/ebus-to-wifi-adapter-module-v5-2.html but there's few other options.
 
-To avoid frustration I advise you to power this specific adapter from a USB-C port instead of relying on ebus itself. Check out adapter's documentation for your specific SW version. I was experiencing various issues like outdoor temperature sensor reporting -40 C and many signals unavailable (read timeout).
+To avoid frustration I advise you to power this specific adapter from a USB-C port instead of relying on ebus power supply itself. Check out adapter's documentation for your specific SW version. I was experiencing various issues like outdoor temperature sensor reporting -40°C and many signals unavailable (read timeout).
 
 1. plug the adapter into Vaillant's EBUS connector and USB-C-powered plug so it'll come online.
 2. on your mobile or a PC search for adapter's WIFI AP and connect to it.
@@ -39,7 +41,7 @@ To avoid frustration I advise you to power this specific adapter from a USB-C po
 This part of setup is now completed.
 
 ## EBUSD daemon software
-Now that we have EBUS signals captured and transmitted via WIFI to TCP port on the network, we need to capture those and prepare for digestion by TapHome. For this we need to run ebusd daemon software - a tiny script generously developed and maintained here https://github.com/john30/ebusd. 
+Now that we have EBUS signals captured and transmitted via WIFI to TCP port on the network, we need to capture those. For this we need to run ebusd - a software generously developed and maintained here https://github.com/john30/ebusd. 
 
 Where to run it is up to you. Ideally on a machine running 24/7 which doesn't consume tons of electricity. My choice was easy as I was just starting to set up my home automation ecosystem. I opted for Raspberry PI 5 mini computer (I think you can run it directly on HA hardware as well).
 
@@ -79,7 +81,7 @@ So now we have an ebus adapter connected to Vaillant device, transmitting ebus s
 
 ## Practical tips
 ### EBUSD configuration files
-Using cloud-based configuration files didn't work for me as these configuration are not always accurate for latest Vaillant devices. In my case, SensoCOMFORT 720/3 wasn't fully supported and was reading template for 720/2 or older resulting in many missing signals or no signals at all.
+Using cloud-based configuration files didn't work for me as these configurations are not always accurate for latest Vaillant devices. In my case, SensoCOMFORT 720/3 wasn't fully supported and was reading template for 720/2 or older resulting in many missing signals or no signals at all.
 
 By spending tons of time on ebusd/vaillant forums, trying out a lot of stuff (thanks to https://github.com/jonesPD/ebusd-configuration, https://github.com/burmistrzak/ebusd-configuration) I settled on the below configuration for my setup: 1 zone only:
 
