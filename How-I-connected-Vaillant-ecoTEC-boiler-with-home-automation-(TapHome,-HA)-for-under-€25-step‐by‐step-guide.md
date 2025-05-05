@@ -76,6 +76,8 @@ dpkg -i Downloads/MQTT-Explorer_0.4.0-beta.6_armv7l.deb
 ```
 1. Open it up and connect to your MQTT broker/server:
 
+![image](https://github.com/user-attachments/assets/88efd336-2a80-417d-a332-f57fd897648f)
+
 ## Solution summary
 So now we have an ebus adapter connected to Vaillant device, transmitting ebus signals over WIFI to TCP port on the network. We have ebusd daemon running on the network computer observing TCP port and sending ebus data to MQTT broker/server. MQTT Explorer software should give us a good overview of what kind of information we can retrieve and use in our home automation system.
 
@@ -98,3 +100,10 @@ Same but done via MQTT on TapHome:
 ```
 MQTTPUBLISH("/ebusd/ctlv3/z1RoomTemp/get");
 ```
+
+### TapHome Vaillant dashboard
+Over time I created a Vaillant dashboard showing the most important information with ability to control some of the parameters of the heating system (desired room temperature, desired hot water temperature, hot water boost, quick ventilation, ...). Here's how it looks:
+
+![image](https://github.com/user-attachments/assets/83ad52bb-2012-46cf-b6d5-df9b279d1d53)
+
+I will share TapHome template soon.
