@@ -28,7 +28,9 @@ The only hardware you need is an EBUS adapter. It's a tiny PCB which costs aroun
 
 To avoid frustration I advise you to power this specific adapter from a USB-C port instead of relying on ebus power supply itself. Check out adapter's documentation for your specific SW version. I was experiencing various issues like outdoor temperature sensor reporting -40°C and many signals unavailable (read timeout).
 
-1. plug the adapter into Vaillant's EBUS connector and USB-C-powered plug so it'll come online.
+1. plug the adapter into Vaillant's EBUS connector and USB-C-powered plug so it'll come online (in my case I opened heater's front and according to manual accessed circuit board, see BUS): 
+![image](https://github.com/user-attachments/assets/75007a3f-cf71-403e-b4bf-f3ffe56ab84e)
+
 2. on your mobile or a PC search for adapter's WIFI AP and connect to it.
 3. go to http://esp-ebus.local/config and configure your WIFI settings. I didn't have to change PWM number.
 
