@@ -109,7 +109,7 @@ Over time I created a Vaillant dashboard showing the most important information 
 
 ![image](https://github.com/user-attachments/assets/83ad52bb-2012-46cf-b6d5-df9b279d1d53)
 
-I will share TapHome template soon.
+TapHome template (draft version) is available at https://github.com/mar3k/packetparser_templates/blob/official/Zigbee2MQTT/VaillantEcoTecPlus-SensoComfort720.xml
 
 # Verdict
 I successfully solved the problem I originally set out to conquer with some hassle but a huge learning opportunity. As a result I am now able to monitor and manage my heating system from within my home automation software. I can still configure most of Vaillant's parameters using SensoComfort 720 heating control but the most important parameters can also be managed by TapHome - win-win situation! If you're facing the same problem, don't hesitate and try it out. Good luck!
