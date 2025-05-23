@@ -1,10 +1,10 @@
 # Problem statement
-I own a modern Vaillant gas heater (can also be a heat pump) as well as have my home equipped with smart home system - in my case [TapHome](https://taphome.com/) (or can be any other like [Home Assistant](https://www.home-assistant.io/)). I configured many useful automations (lightning, power management, blinds, ...) but realized that such an important component like heating and hot water management was left out of integration. 
+I have a modern Vaillant gas heater (a combo for underfloor heating and domestic hot water) as well as have my home equipped with smart home system - in my case [TapHome](https://taphome.com/). I configured many useful automations (lightning, power management, blinds, ...) but realized that such an important component like heating and hot water management is not part of it. 
 
-So my quest began. Vaillant offers you to buy [myVaillant Connect](https://www.vaillant.co.uk/product-systems/smart-controls/myvaillant-connect-internet-gateway/) internet gateway for ~ €150 and use a free Vaillant mobile app to control your system. But this wouldn't solve my problem as there's no way to connect it with home automation anyway. I thought to myself there has to be a way!
+So I started searching. Vaillant offers you to buy [myVaillant Connect](https://www.vaillant.co.uk/product-systems/smart-controls/myvaillant-connect-internet-gateway/) internet gateway for ~ €150 and use a free Vaillant mobile app to control your system. But this would not solve my problem - there is no way to connect it with any home automation. I thought to myself there has to be a way!
 
 # Introduction
-After some research I found something I opted to try out. Part of me being an IT geek I guess. Mind you, some computer knowledge or a friend is necessary to avoid frustration.  
+After some research I found something I decided to try out. Part of me being an IT geek I guess. Mind you, some computer knowledge or a friend is necessary to avoid frustration.  
 
 ## My setup
 - Vaillant ecoTEC gas heater with domestic hot water tank with equithermic regulation (external temperature sensor installed)
@@ -15,14 +15,14 @@ After some research I found something I opted to try out. Part of me being an IT
 There's two parts to the solution:
 
 **HARDWARE**
-* EBUS adapter (small device for $20)
+* EBUS adapter
 
 **SOFTWARE**
 * ebusd 
 * MQTT broker/server
 
 ## EBUS Adapter
-! This should be performed by a qualified person to avoid health or financial damage if not careful. If you are not sure what you're doing, stay away !
+!This should be performed by a qualified person to avoid health or financial damage if not careful. If you are not sure what you're doing, stay away!
 
 The only hardware you need is an EBUS adapter. It's a tiny PCB which costs around €20 and must be wired to Vaillant's EBUS bus (in my case it was connector on the heater's circuit board). I purchased this one https://www.elecrow.com/ebus-to-wifi-adapter-module-v5-2.html but there's few other options.
 
