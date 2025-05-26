@@ -63,8 +63,26 @@ Where:
 - --configpath: is the path to ebusd configuration directory on my Raspberry PI. More on this below.
 
 1. Set it to start it automatically on startup:
-`sudo systemctl enable ebusd`
-`sudo chkconfig ebusd on`
+```
+sudo systemctl enable ebusd
+sudo chkconfig ebusd on
+```
+1. On startup, ebusd will scan your ebus and will attempt to retrieve the configuration automatically. In my case running the below command showed me the below information:
+```
+mar3k@raspberrypi:~ $ ebusctl info
+version: ebusd 24.1.24.1
+device: 192.168.0.121:3335, TCP, enhanced
+access: *
+signal: acquired
+...
+address 03: master #11
+address 08: slave #11, scanned "MF=Vaillant;ID=BAI00;SW=1104;HW=7603", loaded "vaillant/bai.308523.inc", "vaillant/08.bai.csv"
+address 10: master #2
+address 15: slave #2, scanned "MF=Vaillant;ID=CTLV3;SW=0709;HW=3704", loaded "vaillant/15.ctlv3.csv"
+address 31: master #8, ebusd
+address 36: slave #8, ebusd
+```
+This means I have 3 ebus devices correctly detected in my configuration: gas heater, SensoComfort 720/3 controller and ebusd adapter.
 1. Start tailing ebusd logs to make sure software works as expected:
 ```
 tail -f /var/log/ebusd.log
